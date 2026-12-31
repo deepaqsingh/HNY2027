@@ -8,7 +8,7 @@
     />
     <title>Happy New Year 2027</title>
     <meta
-      name="claude:search"
+      name="deepaqsingh"
       content="A tap-through New Year 2027 greeting with a sky lantern, a letter, fireworks, promises, a toast and photo frames on a twilight blue sky."
     />
     <link
@@ -415,13 +415,11 @@
             type="url"
             pattern="https://.*"
             placeholder="Photo link 1"
-            disabled
           /><input
             name="b"
             type="url"
             pattern="https://.*"
             placeholder="Photo link 2"
-            disabled  
           />
         </fieldset>
         <fieldset>
@@ -455,14 +453,19 @@
           get("p3", "I will cheer for you"),
         ],
         photos: [pic("a"), pic("b")].filter(Boolean),
-        end: ["Happy 2027.", "With love."],
+        // end: ["Happy 2027.", "With love."],
+        end: [
+          "Congratulations!🎉",
+          "Your friendship subscription has been automatically renewed for 2027! No refunds. No cancellations. No customer service.",
+          "You're stuck with me forever!❤️",
+        ],
       };
       const S = [
         () =>
-          `<div class="big">💞</div><h1>Happy New Year,<em>${C.to}</em></h1><p>I made you something.</p>`,
+          `<h1>Happy New Year,<em>${C.to}</em></h1><p>I made you something.</p>`,
         () => `<p>Make a wish and let it fly</p><div class="lantern"></div>`,
         () => `<h2>A note for you</h2><p>${C.note}</p><p>Yours, ${C.from}</p>`,
-        () => `<h2>Keep shining<em>all year</em></h2><div class="big">🎆</div>`,
+        () => `<h2>Keep shining<em>all year</em></h2><div class="big">🚀</div>`,
         () =>
           `<h2>My promises<em>for 2027</em></h2>` +
           C.promises
@@ -482,7 +485,7 @@
             .join("") +
           `</div>`,
         () =>
-          `<div class="dawn"></div><h2 style="position:relative">${C.end[0]}<em>${C.end[1]}</em></h2>`,
+          `<div class="dawn"></div><h2 style="position:relative"><em>${C.end[0]}</em></h2><p>${C.end[1]}</p><p>${C.end[2]}</p>`,
       ];
       if (!C.photos.length) S.splice(6, 1);
       let n = 0;
